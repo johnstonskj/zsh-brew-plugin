@@ -7,25 +7,23 @@
 # @license: MIT AND Apache-2.0
 #
 
-############################################################################
-# @section Lifecycle
-# @description Plugin lifecycle functions.
-#
+typeset -g HOMEBREW_CMD
+typeset -g HOMEBREW_PREFIX
 
 brew_plugin_init() {
     emulate -L zsh
 
-    @zplugins_envvar_save brew HOMEBREW_CMD
-    @zplugins_envvar_save brew HOMEBREW_PREFIX
+    zplugins_envvar_save brew HOMEBREW_CMD
+    zplugins_envvar_save brew HOMEBREW_PREFIX
 
     if command -v brew > /dev/null 2>&1; then
-        typeset -g HOMEBREW_CMD="$(which brew)"
+        HOMEBREW_CMD="$(which brew)"
 
         eval "$(${HOMEBREW_CMD} shellenv)"
     else
-        log_error "homebrew does not seem to be installed, setting defaults"
-        typeset -g HOMEBREW_PREFIX="/opt/homebrew"
-        typeset -g HOMEBREW_CMD="${HOMEBREW_PREFIX}/bin/brew"
+        log_error "homebrew does not seem to be installed, setting safe defaults"
+        HOMEBREW_PREFIX="/opt/homebrew"
+        HOMEBREW_CMD="${HOMEBREW_PREFIX}/bin/brew"
     fi
 }
 
@@ -33,6 +31,6 @@ brew_plugin_init() {
 brew_plugin_unload() {
     emulate -L zsh
 
-    @zplugins_envvar_restore brew HOMEBREW_CMD
-    @zplugins_envvar_restore brew HOMEBREW_PREFIX
+    zplugins_envvar_restore brew HOMEBREW_CMD
+    zplugins_envvar_restore brew HOMEBREW_PREFIX
 }
